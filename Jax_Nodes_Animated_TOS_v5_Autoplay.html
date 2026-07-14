@@ -1,0 +1,87 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>
+<title>Jax Nodes - Terms of Service</title>
+<style>
+html{scroll-behavior:smooth}body{margin:0;font-family:Arial;background:#07131f;color:#fff;overflow-x:hidden}
+canvas{position:fixed;inset:0;z-index:-1}header{padding:90px 20px;text-align:center}
+h1{font-size:58px;color:#76e8ff;text-shadow:0 0 20px #76e8ff;animation:pulse 2s infinite alternate}
+@keyframes pulse{to{text-shadow:0 0 40px #76e8ff}}
+.wrap{max-width:1000px;margin:auto;padding:20px}
+.card{background:rgba(255,255,255,.08);backdrop-filter:blur(18px);border:1px solid #77e8ff55;border-radius:20px;padding:24px;margin:22px 0;opacity:0;transform:translateY(40px);transition:1s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card.show{opacity:1;transform:none}
+.card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 0 25px #76e8ff88}
+footer{text-align:center;padding:40px;color:#bbb}
+
+.card{
+transform-style:preserve-3d;
+}
+.card::before{
+content:'';
+position:absolute;inset:0;
+border-radius:20px;
+background:linear-gradient(135deg,transparent,rgba(118,232,255,.18),transparent);
+opacity:0;transition:.4s;pointer-events:none;
+}
+.card:hover::before{opacity:1}
+.card:hover{
+transform:perspective(900px) rotateX(4deg) rotateY(-4deg) translateY(-10px) scale(1.03)!important;
+box-shadow:0 0 18px #76e8ff88,0 0 40px #76e8ff44,0 20px 50px rgba(0,0,0,.45)!important;
+border-color:#76e8ff;
+}
+.card h2,.card p{transition:.35s}
+.card:hover h2{transform:translateX(6px);color:#9cf2ff}
+.card:hover p{transform:translateX(4px)}
+
+#loader{position:fixed;inset:0;background:#04101b;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:99999;transition:opacity .8s}
+.ring{width:90px;height:90px;border:6px solid rgba(255,255,255,.15);border-top-color:#76e8ff;border-radius:50%;animation:spin 1s linear infinite;box-shadow:0 0 30px #76e8ff}
+#loader h2{color:#76e8ff;letter-spacing:3px;margin-top:20px;animation:pulse 1.5s infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style></head><body>
+<div id="soundToggle" style="position:fixed;top:16px;right:16px;z-index:100000;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);padding:10px 14px;border-radius:12px;border:1px solid #76e8ff55;cursor:pointer">Loading</div>
+<div id="loader"><div class="ring"></div><h2>Loading Jax Nodes...</h2></div><canvas id=c></canvas><header><h1>📜 Jax Nodes</h1><p>Terms of Service</p></header><div class=wrap><div class='card'><h2>1. Payments</h2><p>All payments are final and non-refundable unless required by law.<br>Failure to pay on time may result in suspension or termination of your service.</p></div><div class='card'><h2>2. Acceptable Use</h2><p>No illegal activities, DDoS, malware, spam, phishing, fraud, or unlawful content.</p></div><div class='card'><h2>3. Service Availability</h2><p>High uptime is our goal, but 100% availability cannot be guaranteed.</p></div><div class='card'><h2>4. Backups</h2><p>Customers are responsible for their own backups. Jax Nodes is not responsible for data loss.</p></div><div class='card'><h2>5. Resource Usage</h2><p>Do not abuse CPU, RAM, storage, or network resources.</p></div><div class='card'><h2>6. Support</h2><p>Support is provided through our official Discord server and ticket system.</p></div><div class='card'><h2>7. Account Responsibility</h2><p>Keep your account secure. You are responsible for activity on your account.</p></div><div class='card'><h2>8. Suspension & Termination</h2><p>We may suspend or terminate services without refund for TOS violations.</p></div><div class='card'><h2>9. Changes</h2><p>These Terms may be updated at any time. Continued use means acceptance.</p></div><div class='card'><h2>10. Contact</h2><p>Please contact us through the official Jax Nodes Discord server.</p></div></div><footer>Thank you for choosing Jax Nodes!</footer>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d');function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();onresize=rs;
+let p=[...Array(160)].map(()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2+1,v:.2+Math.random()}));
+(function a(){g.clearRect(0,0,cv.width,cv.height);p.forEach(o=>{o.y-=o.v;if(o.y<0)o.y=cv.height;g.fillStyle='#7cecff';g.beginPath();g.arc(o.x,o.y,o.r,0,6.3);g.fill();});requestAnimationFrame(a)})();
+setInterval(()=>document.body.animate([{filter:'brightness(1)'},{filter:'brightness(1.25)'},{filter:'brightness(1)'}],{duration:220}),8000);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}));document.querySelectorAll('.card').forEach(c=>io.observe(c));
+</script><script>window.addEventListener('load',()=>{setTimeout(()=>{const l=document.getElementById('loader');l.style.opacity='0';setTimeout(()=>l.remove(),800)},1800)});</script>
+<script>
+(function(){
+const btn=document.getElementById('soundToggle');
+btn.onclick=()=>{
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+  function beep(f,d){
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type='sine';o.frequency.value=f;
+    o.connect(g);g.connect(ctx.destination);
+    g.gain.value=.04;
+    o.start();
+    o.stop(ctx.currentTime+d);
+  }
+  beep(440,.12);
+  setTimeout(()=>beep(660,.18),140);
+  btn.textContent='🔊 Loading Sound Enabled';
+  btn.onclick=null;
+};
+})();
+</script>
+
+<script>
+window.addEventListener('load',()=>{
+ const AudioCtx=window.AudioContext||window.webkitAudioContext;
+ if(!AudioCtx) return;
+ try{
+  const ctx=new AudioCtx();
+  const notes=[440,554,659];
+  notes.forEach((f,i)=>{
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type='sine';o.frequency.value=f;
+    o.connect(g);g.connect(ctx.destination);
+    g.gain.value=0.04;
+    o.start(ctx.currentTime+i*0.15);
+    o.stop(ctx.currentTime+i*0.15+0.12);
+  });
+ }catch(e){}
+});
+</script>
+</body></html>
